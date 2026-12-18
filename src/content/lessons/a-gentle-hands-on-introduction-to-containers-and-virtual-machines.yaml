@@ -73,6 +73,16 @@ pilots:
       3-hour in-person session, 10am-1pm PT.
       https://carpentry.library.ucsb.edu/workshop/2026/07/15/ucsb-containers/
       TODO: Jose's ORCID/GitHub not yet confirmed — ask Tim.
+  - date: 2026-06-29T00:00:00.000Z
+    location: University of Massachusetts Amherst
+    instructors:
+      - name: Brendan Kelly
+        role: instructor
+    type: Community Pilot
+    note: >-
+      Date is approximate (June 29 used as a placeholder; exact date not on
+      record). In person, for academic librarians. Observed by fellow UMass
+      pilot instructor Jennifer Chaput. Feedback is filed on lc-containers_vms#32.
 learningResourceType: lesson
 teaches:
   - Using containers

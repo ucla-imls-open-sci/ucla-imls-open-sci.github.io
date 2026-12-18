@@ -23,6 +23,19 @@ pilots:
     instructor: Levi Dolan
     type: Alpha Teach-through
     note: Completed teach-through; incorporating feedback.
+  - date: 2026-10-25T00:00:00.000Z
+    location: State library conference
+    instructors:
+      - name: Rachel Fernandez
+        role: instructor
+    type: Community Pilot
+    note: >-
+      Date is approximate (October 25 used as a late-October 2026
+      placeholder; the instructor reported no exact day). One-hour session for
+      about 10-15 participants, with the lesson structure adapted to the
+      conference format. Wifi and screen problems on the day required a pivot.
+      Participant feedback and suggested corrections are being collected on
+      firbolg/LC_ORCID#3.
 recognition:
   - title: CAC Presentation
     desc: >-

@@ -33,7 +33,18 @@ teaches:
 url: https://librarycarpentry.github.io/lc-collaborative-science/
 repo: https://github.com/LibraryCarpentry/lc-collaborative-science
 library_carpentry_adopted: false
-pilots: []
+pilots:
+  - date: 2026-06-24T00:00:00.000Z
+    location: University of Massachusetts Amherst
+    instructors:
+      - name: Jennifer Chaput
+        role: instructor
+    type: Community Pilot
+    note: >-
+      Date is approximate (June 24 used as a placeholder for a session held
+      about June 23-25, 2026; exact date not on record). In person, for
+      librarians first and then faculty and graduate students. Feedback is filed
+      on lc-collaborative-science#7.
 recognition:
   - title: CAC Presentation
     desc: >-

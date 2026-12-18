@@ -24,6 +24,18 @@ keywords:
   - QDR
   - coding
 pilots:
+  - date: 2026-10-21T00:00:00.000Z
+    location: Northeast Carpentries Community (online)
+    instructor: Scott Peterson
+    instructors:
+      - name: Scott Peterson
+        orcid: "0000-0002-1920-616X"
+        github: scottcpeterson
+        role: instructor
+    type: Pilot
+    note: >-
+      Part of a three-workshop Northeast Carpentries series (Oct 7, 14, 21,
+      2026) for learners at Harvard, Columbia, Buffalo, and Rochester. The series moved the general qualitative-data material into its own introductory workshop, so this lesson ran shorter. The team rewrote the Data Analysis episode to avoid highlighting terms about sexual violence, and adapted the lesson to QualCoder 4.0 instead of 3.8. Teaching notes, minute cards, and survey results were shared with the project.
   - date: 2025-05-20T00:00:00.000Z
     location: Virginia Tech Libraries
     instructor: Nathaniel Porter

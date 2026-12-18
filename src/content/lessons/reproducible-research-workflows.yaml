@@ -13,6 +13,19 @@ keywords:
   - workflow
   - open science
   - tools
+pilots:
+  - date: 2026-06-30T00:00:00.000Z
+    location: University of Massachusetts Amherst
+    instructors:
+      - name: Eric Toole
+        role: instructor
+    type: Community Pilot
+    note: >-
+      Date is approximate (June 30 used as a placeholder for a session held
+      about June 30, 2026; exact date not on record). In person, for librarian
+      colleagues. Feedback is filed on lc-reproducible-research#8, #9 and #10,
+      and the lesson was revised in response (pull request #11, merged October
+      3, 2026).
 learningResourceType: lesson
 teaches:
   - Explain what research reproducibility is and list benefits/challenges.
