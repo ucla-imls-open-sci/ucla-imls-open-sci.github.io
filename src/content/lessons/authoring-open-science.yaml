@@ -18,6 +18,18 @@ keywords:
   - metadata
   - open peer review
   - ethics
+pilots:
+  - date: 2026-06-24T00:00:00.000Z
+    location: University of Massachusetts Amherst
+    instructors:
+      - name: Rachel Caldwell
+        role: instructor
+    type: Community Pilot
+    note: >-
+      Date is approximate (June 24 used as a placeholder for a session held
+      about June 24-25, 2026; exact date not on record). In person, for academic
+      librarians and graduate students. Observed by Eric Toole. Feedback is
+      filed on lc-authoring-open-science#11.
 learningResourceType: lesson
 teaches:
   - Describe tools and platforms for creating and sharing open research outputs.
