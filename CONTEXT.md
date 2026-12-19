@@ -1,68 +1,59 @@
-# UCLA IMLS Open Science Project Context (`GEMINI.md`)
+# UCLA IMLS Open Science: Project Context
 
-**Last Updated:** January 9, 2026
-**Status:** Active Development (UX Phase 2 Complete)
+Last updated: 2026-12-18. For build commands and conventions, see `AGENTS.md`. For editors, see `GUIDE.md`.
 
-## 1. Project Overview
-This repository hosts the **UCLA IMLS Open Science for Librarians** curriculum hub. It serves as a catalog of open educational resources (OER) designed to teach librarians technical skills and open science principles.
+## Overview
 
-**Primary Goal:** Recruit instructors to "Pilot" (beta test) these lessons in their own institutions.
+This repository is the UCLA IMLS Open Science for Librarians curriculum hub (https://ucla-imls-open-sci.info/). It catalogs open lessons that teach librarians technical skills and open science principles. The site's main job is now pilot recruitment and pilot credit: instructors teach a lesson at their own institution and report back.
 
-## 2. Technical Architecture
+## Stack
 
-### Stack
-*   **Framework:** [Astro v5](https://astro.build) (Static Site Generation)
-*   **Styling:** SCSS + Bootstrap 4 (Legacy integration) + Custom CSS Variables
-*   **Data Source:** YAML files in `src/data/` (Single Source of Truth)
-*   **Deployment:** GitHub Pages (via GitHub Actions)
+- Astro v5, static output, deployed to GitHub Pages by GitHub Actions (`.github/workflows/deploy.yml`).
+- Keystatic CMS at `/keystatic` in dev. SCSS with a Bootstrap 4 "Agency" theme.
+- Content collections in `src/content/` (schemas in `src/content/config.ts`):
+  - `lessons/`: one YAML file per lesson (metadata, authors, status, pilots).
+  - `blog/`: Markdown and Markdoc posts.
+- Global data in `src/data/`: `sitetext.yml` (authors, staff), `navigation.yml`, `style.yml`, `github-health.json`.
+- Lesson pages are generated from `src/pages/lessons/[slug].astro`.
 
-### Core Data Structure (`src/data/`)
-*   `lessons.yml`: The database of all 15+ lessons. Controls metadata, authors, status (Alpha/Beta), and pilot history.
-*   `sitetext.yml`: Internationalization (i18n) strings and author profiles.
-*   `navigation.yml`: Global navigation structure.
+## Lesson status and pilots
 
-## 3. Key Features & Implementations
+Status values: `pre-alpha`, `alpha`, `beta`, `mature`. Author self-pilots move a lesson to beta. External pilots, where someone who did not write the lesson teaches it and reports back, move it toward mature.
 
-### A. Pilot Recruitment Funnel
-*   **Strategy:** GitHub-centric workflow. We do not use web forms.
-*   **Components:**
-    *   `src/pages/pilot.astro`: Dedicated landing page with benefits, FAQs, and filtered lesson lists.
-    *   `PilotBanner.astro`: Homepage banner that dynamically counts lessons seeking pilots.
-    *   `LessonStatusBanner.astro`: Context-aware banner on lesson pages (e.g., "Ready for External Piloting").
-*   **Conversion Point:** Users are directed to a pre-filled **GitHub Issue Template** (`.github/ISSUE_TEMPLATE/pilot-interest.yml`).
+Each lesson has a `pilots` list. Each pilot can carry a structured `instructors` list with `name`, `orcid`, `github`, and `role` (`instructor` or `helper`). The lesson page and the JSON-LD use this list to credit pilot instructors with links. The schema has no affiliation field, so affiliations go in the pilot's `note`.
 
-### B. UCLA Dark Mode
-*   **Implementation:** Custom CSS Variable engine in `src/styles/_sass/base/_dark-mode.scss`.
-*   **Palette:**
-    *   Background: UCLA Darkest Blue (`#003B5C`)
-    *   Accents: UCLA Gold (`#FFD100`)
-*   **Features:**
-    *   Persistent toggle in Navbar (saved to `localStorage`).
-    *   FOUC (Flash of Unstyled Content) prevention script in `Layout.astro`.
-    *   Comprehensive overrides for Bootstrap components (Tables, Cards, Modals).
+## Pilot funnel
 
-### C. Citation Infrastructure
-*   **Files:** `CITATION.cff` files are generated for **each individual lesson**.
-*   **Automation:**
-    *   `scripts/generate_lesson_cffs.py`: Parses `lessons.yml` and outputs standard CFF files to `generated_citations/`.
-    *   `scripts/create_prs.sh`: A helper script (requires `gh` CLI) to clone lesson repos and open Pull Requests with the updated citation files.
+- Pilots start from a GitHub issue template (`.github/ISSUE_TEMPLATE/pilot-interest.yml`). There are no web forms. Reports use `pilot-report.yml`.
+- `src/pages/pilot.astro` is the landing page. `PilotBanner.astro` and `LessonStatusBanner.astro` point to it.
+- `.github/workflows/add-pilots-to-project.yml` adds new pilot issues to the project board.
+- After a pilot signs up, we open a coordination issue in the lesson's own repo and connect the pilot with the lesson authors. Pilot outcomes are recorded in the lesson YAML.
 
-## 4. Operational Workflows
+## Citations
 
-### How to Add a New Lesson
-1.  Add entry to `src/data/lessons.yml`.
-2.  Add authors to `src/data/sitetext.yml`.
-3.  Astro automatically generates the page at `/lessons/[slug]`.
+- Each lesson has a `CITATION.cff` in `generated_citations/`, built by `scripts/generate_lesson_cffs.py`.
+- `scripts/create_prs.sh` opens PRs in the lesson repos. It needs an authenticated `gh`.
+- CFF 1.2.0 person objects have no `contributors` or `role` field.
+- Check lesson-author ORCIDs against the public ORCID API before you publish them.
 
-### How to Update Citations
-1.  Run `python scripts/generate_lesson_cffs.py`.
-2.  Run `./scripts/create_prs.sh` (requires GitHub Auth).
+## Accessibility
 
-### How to Modify Dark Mode
-*   Edit `src/styles/_sass/base/_dark-mode.scss`.
-*   **Note:** Use `!important` sparingly, but it is necessary for overriding some scoped Astro styles or Bootstrap defaults.
+A WCAG 2.1 AA audit was done in March 2026. Keep these in place:
 
-## 5. Recent History (Jan 2026)
-*   **Migration:** Moved from Jekyll to Astro v5.
-*   **UX Redesign:** Implemented "Pilot First" design strategy.
-*   **Optimization:** Fixed navigation links and mobile responsiveness for tables.
+- Skip link in `Layout.astro`, and one `<h1>` in `Masthead.astro`.
+- Contrast-checked colors for stat numbers, pilot buttons, legend text, and success badges.
+- `aria-hidden="true"` on decorative icons, `prefers-reduced-motion` rules on animated components, and screen-reader notices on `target="_blank"` links.
+- `width` and `height` on every `<img>`.
+- Dark mode (`src/styles/_sass/base/_dark-mode.scss`): the toggle label sits on the `<input>`. Check table and card text in both modes.
+
+## Working rules
+
+- This is a shared repo. Use a branch and a PR. Do not push to `main`.
+- Outreach drafts (emails, Slack posts, blog drafts, screenshot scripts) do not belong here. Keep them outside the repo.
+- Local session notes such as `HANDOFF.md` stay untracked.
+
+## Links
+
+- Live site: https://ucla-imls-open-sci.info/
+- Pilot-interest issues: https://github.com/ucla-imls-open-sci/ucla-imls-open-sci.github.io/issues?q=label%3Apilot
+- Carpentries blog post: https://carpentries.org/blog/2026/02/imls-open-science-lessons/
