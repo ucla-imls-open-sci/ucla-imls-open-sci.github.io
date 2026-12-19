@@ -18,12 +18,37 @@ pilots:
     location: Northeast Carpentries Community (online)
     instructor: Scott Peterson
     instructors:
+      - name: Sonia Barbosa
+        role: instructor
+      - name: Ben Chiewphasa
+        role: instructor
+      - name: Natalia Estrada
+        role: instructor
+      - name: Heather Charlotte Owen
+        role: instructor
       - name: Scott Peterson
         orcid: "0000-0002-1920-616X"
         github: scottcpeterson
         role: instructor
+      - name: Sarah Siddiqui
+        role: instructor
+      - name: Sonia Barbosa
+        role: helper
+      - name: Ben Chiewphasa
+        role: helper
+      - name: Natalia Estrada
+        role: helper
+      - name: Dessi Kirilova
+        role: helper
+      - name: Heather Charlotte Owen
+        role: helper
+      - name: Scott Peterson
+        role: helper
+      - name: Sarah Siddiqui
+        role: helper
     type: Pilot
     note: >-
+      Instructors: Sonia Barbosa (Harvard University), Ben Chiewphasa (Columbia University), Natalia Estrada (University at Buffalo), Heather Charlotte Owen (University of Rochester), Scott Peterson (University at Buffalo), Sarah Siddiqui (University of Rochester). Helpers: Sonia Barbosa (Harvard University), Ben Chiewphasa (Columbia University), Natalia Estrada (University at Buffalo), Dessi Kirilova (Qualitative Data Repository), Heather Charlotte Owen (University of Rochester), Scott Peterson (University at Buffalo), Sarah Siddiqui (University of Rochester).
       Part of a three-workshop Northeast Carpentries series (Oct 7, 14, 21,
       2026) for learners at Harvard, Columbia, Buffalo, and Rochester. The series moved the general qualitative-data material into its own introductory workshop, so this lesson ran shorter. The team rewrote the Data Analysis episode to avoid highlighting terms about sexual violence, and used cloud Taguette. Teaching notes, minute cards, and survey results were shared with the project.
   - date: 2025-04-03T00:00:00.000Z
